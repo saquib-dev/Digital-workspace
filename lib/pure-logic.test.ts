@@ -42,7 +42,7 @@ import {
   formatPomodoroTabTitle,
   tallyPomodoroFocusMinutes,
   normalizePomodoroRuntime,
-} from './pure-logic';
+} from './pure-logic.ts';
 import type { HabitItem, LearningPathItem, PlannerActivity, TaskItem, TodoItem, WorkspaceState } from './types';
 
 test('workMinutes handles daytime and overnight shifts', () => {
