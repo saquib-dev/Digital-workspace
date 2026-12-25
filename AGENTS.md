@@ -18,8 +18,8 @@ Load ONLY what that task needs below. Never load `context/archive/` unless asked
 ## 2. Commands (verified 2026-12-25)
 - Smoke / boot check: `npm run lint`
 - Dev: `npm run dev`
-- Validate (all gates): `npm run lint && npx tsc --noEmit && npm run build`
-- Test single file: `npx tsx --test lib/pure-logic.test.ts` (no npm test script; confirm runner before relying)
+- Validate (all gates): `npm run lint && npx tsc --noEmit && npm test && npm run build`
+- Test single file: `npm test` (native Node >= 22.6 `--experimental-strip-types`; expects `.ts` extensions in relative imports)
 
 ## 3. Hard Rules (non-negotiable; procedures in `context/workflow.md`)
 - **R1 PLAN FIRST.** Tier 0 tweaks declare 1–2 files and run. Tier 1–2 work requires unconditional approval **once per Feature Plan** (`<= 5` tasks, EARS criteria, diff + validation output after each task, stop on first failure). **Tier 3** tasks require **per-task** Manifest approval + Independent Review. Never jump straight to code (`"Execute immediately"` waives only the Tier 1–2 Feature-Plan pause for a Phase 3 task — NEVER Tier 3 per-task approval or Independent Review).
