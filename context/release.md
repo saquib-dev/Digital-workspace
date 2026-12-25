@@ -5,7 +5,7 @@ Run applicable audits as separate passes before launch (list gaps -> fix -> re-v
 ## 1. Security & Profile Hardening
 1. **Access & isolation (`spa-game`):** verify safe DOM/state handling (no raw `innerHTML`/`eval`), validated `localStorage`/IndexedDB/import/folder JSON, and isolated render/storage/audio/permission errors. Server auth/RLS, MV3 permissions, CLI path safety, LLM tool controls: `N/A`.
 2. **Input & webhook integrity:** validate/normalize all imported JSON and local persisted payloads before hydrate; reject unsafe image/data URLs as already constrained. Webhook signature/idempotency: `N/A`.
-3. **Abuse, secrets, & supply chain:** no paid/AI endpoints (`N/A` rate/spend). Keep secrets out of repo/client bundles; `.env.example` placeholders only. Use clean lockfile install (`npm ci`) in CI when added; audit high/critical vulns before release.
+3. **Abuse, secrets, & supply chain:** no paid/AI endpoints (`N/A` rate/spend). Keep secrets out of repo/client bundles; `.env.example` placeholders only. CI runs clean lockfile install (`npm ci`); current install-scripts audit leaves 1 allowed-by-npm package (`@tailwindcss/oxide`). Audit high/critical vulns before release.
 4. **Uploads, errors, & transactions:** screenshot/image imports constrained to safe data URLs and size-checked in UI logic; surface errors clearly; no silent data loss. DB transactions: `N/A`.
 
 ## 2. Quality & Privacy Gates (Profile-Conditional)
