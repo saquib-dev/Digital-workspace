@@ -16,7 +16,7 @@ Updated in Step 8b after each green work commit (see R7 and `workflow.md` sectio
 - [x] **Task 1.5 (Tier 1):** Mobile header + More actions overflow menu below 1024px (TARGET: `components/AppShell.tsx`). EARS: at 360/768px Menu/title/Data & Backups visible with no h-scroll/overlap; moved controls reachable by touch/keyboard via overflow; desktop unchanged. `[verified: npm run lint && npx tsc --noEmit && npm test && npm run build -> exit 0 @ 5b1e4e3; browser 360/768/1024/1280px check passed]`
 - [x] **Task 1.6 (Tier 1):** Touch targets for header/menu/task-row actions below 1024px (no refactor/extraction) (TARGET: `components/AppShell.tsx`, `components/TasksView.tsx`). EARS: primary controls ~44x44px (min 40px, no overlap) at 360/768px; row actions wrap without page h-scroll; desktop unchanged. `[verified: npm run lint && npx tsc --noEmit && npm test && npm run build -> exit 0 @ 28018d3; browser 360/768/1024px check passed]`
 - [x] **Task 1.7 (Tier 1):** Task form + inline-edit mobile sizing below 1024px (TARGET: `components/TasksView.tsx`). EARS: Add Task inputs/selects/buttons and inline-edit controls >=40px tap height, no horizontal overflow at 360/768px; desktop unchanged. `[verified: npm run lint && npx tsc --noEmit && npm test && npm run build -> exit 0 @ 6ab1c84; browser 360/768/1024px check passed]`
-- [ ] **Task 1.8 (Tier 1):** Dashboard/Tasks layout wrap/overflow pass below 1024px (TARGET: `components/DashboardView.tsx`, `components/TasksView.tsx`). EARS: no horizontal page scroll at 360/768px; quick actions/filters/lists wrap cleanly; desktop unchanged.
+- [x] **Task 1.8 (Tier 1):** Dashboard/Tasks layout wrap/overflow pass below 1024px (TARGET: `components/DashboardView.tsx`, `components/TasksView.tsx`). EARS: no horizontal page scroll at 360/768px; quick actions/filters/lists wrap cleanly; desktop unchanged. `[verified: npm run lint && npx tsc --noEmit && npm test && npm run build -> exit 0 @ f43d194; browser 360/768/1024px check passed; DashboardView.tsx unchanged (already wrapped cleanly)]`
 
 ## Recently Completed
 - v8.0 context installed (STANDARD, spa-game, GEMINI stub only); blueprint archived.
@@ -43,7 +43,7 @@ Updated in Step 8b after each green work commit (see R7 and `workflow.md` sectio
 - `[ASSUMED]` No remote backend/auth/telemetry planned. Recommended: treat any such request as scope/Tier 3 decision.
 
 ## Resume State
-Branch `fix/mobile-usability-pass` (from `chore/test-runner`). Gate G2 approved ("go ahead", 2026-12-25); Tasks 1.1a, 1.1, 1.2, 1.3, 1.5 (mobile header), 1.6 (touch targets), and 1.7 (task form + inline edit) complete; browser checks passed at 360/768/1024/1280px. Next in approved mobile Feature Plan: Task 1.8 (Dashboard/Tasks layout wrap/overflow). Task 1.4 (`README.md`) and stale-context fix 1.4b remain queued with separate approval.
+Branch `fix/mobile-usability-pass` (from `chore/test-runner`). Gate G2 approved ("go ahead", 2026-12-25); Tasks 1.1a, 1.1, 1.2, 1.3, 1.5, 1.6, 1.7, and 1.8 (mobile usability pass) complete; browser checks passed at 360/768/1024/1280px. Queued with separate approval: Task 1.4 (`README.md`) and stale-context fix 1.4b.
 
 ## Protection & Auto-Pruning (`<= 8 KiB` STANDARD; `<= 4 KiB` MICRO)
 Keep strictly `<= 8 KiB` (~130 lines) in `STANDARD`/`ENTERPRISE` or `<= 4 KiB` (~65 lines) in `MICRO`. Above the cap, move older `Recently Completed` items into `context/archive/history.md`, keeping active sprint state, `Tech Debt`, and `[ASSUMED]` items intact. Never move or delete entries from `decisions.md`.
