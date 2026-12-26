@@ -155,7 +155,7 @@ export function TasksView() {
             value={editText}
             onChange={(e) => setEditText(e.target.value)}
             aria-label="Edit task title"
-            className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+            className="w-full px-3 py-1.5 min-h-10 lg:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
           />
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -164,19 +164,19 @@ export function TasksView() {
                 value={editDueDate}
                 onChange={(e) => setEditDueDate(e.target.value)}
                 aria-label="Edit due date"
-                className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
+                className="px-2.5 py-1 min-h-10 lg:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
               />
               <input
                 type="time"
                 value={editDueTime}
                 onChange={(e) => setEditDueTime(e.target.value)}
                 aria-label="Edit due time"
-                className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
+                className="px-2.5 py-1 min-h-10 lg:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
               />
               <button
                 type="button"
                 onClick={() => setEditPriority((p) => !p)}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-medium ${
+                className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-10 lg:min-h-0 rounded-lg border text-xs font-medium ${
                   editPriority
                     ? 'border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300'
                     : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
@@ -190,7 +190,7 @@ export function TasksView() {
               <button
                 type="button"
                 onClick={() => setEditingId(null)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium"
+                className="inline-flex items-center gap-1 px-2.5 py-1 min-h-10 lg:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium"
               >
                 <X className="w-3.5 h-3.5" />
                 Cancel
@@ -198,7 +198,7 @@ export function TasksView() {
               <button
                 type="button"
                 onClick={() => saveEdit(task.id)}
-                className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold"
+                className="inline-flex items-center gap-1 px-3 py-1 min-h-10 lg:min-h-0 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold"
               >
                 <Check className="w-3.5 h-3.5" />
                 Save
@@ -352,14 +352,14 @@ export function TasksView() {
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Add a new task..."
-            className="flex-1 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+            className="flex-1 min-w-0 px-3 py-2 min-h-10 lg:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30"
             required
           />
           <button
             type="button"
             onClick={() => setPriority((p) => !p)}
             aria-label="Mark high priority"
-            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-sm font-medium ${
+            className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-10 lg:min-h-0 rounded-lg border text-sm font-medium ${
               priority
                 ? 'border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300'
                 : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
@@ -370,7 +370,7 @@ export function TasksView() {
           </button>
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-10 lg:min-h-0 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold"
           >
             <Plus className="w-4 h-4" />
             Add Task
@@ -378,30 +378,30 @@ export function TasksView() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
-          <label className="space-y-1">
+          <label className="space-y-1 min-w-0">
             <span className="text-slate-500">Due Date</span>
             <input
               type="date"
               value={dueDate}
               onChange={(e) => setDueDateOverride(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+              className="w-full min-w-0 px-2.5 py-1.5 min-h-10 lg:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
             />
           </label>
-          <label className="space-y-1">
+          <label className="space-y-1 min-w-0">
             <span className="text-slate-500">Due Time</span>
             <input
               type="time"
               value={dueTime}
               onChange={(e) => setDueTime(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+              className="w-full min-w-0 px-2.5 py-1.5 min-h-10 lg:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
             />
           </label>
-          <label className="space-y-1">
+          <label className="space-y-1 min-w-0">
             <span className="text-slate-500">Repeat</span>
             <select
               value={recurrence}
               onChange={(e) => setRecurrence(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+              className="w-full min-w-0 px-2.5 py-1.5 min-h-10 lg:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
             >
               <option value="">Does not repeat</option>
               <option value="daily">Daily</option>
@@ -409,7 +409,7 @@ export function TasksView() {
               <option value="monthly">Monthly</option>
             </select>
           </label>
-          <label className="space-y-1">
+          <label className="space-y-1 min-w-0">
             <span className="text-slate-500">Remind Every (hr)</span>
             <input
               type="number"
@@ -417,10 +417,10 @@ export function TasksView() {
               max={24}
               value={remHours}
               onChange={(e) => setRemHours(Number(e.target.value))}
-              className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm tabular-nums"
+              className="w-full min-w-0 px-2.5 py-1.5 min-h-10 lg:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm tabular-nums"
             />
           </label>
-          <label className="space-y-1">
+          <label className="space-y-1 min-w-0">
             <span className="text-slate-500">Remind Every (min)</span>
             <input
               type="number"
@@ -428,7 +428,7 @@ export function TasksView() {
               max={59}
               value={remMins}
               onChange={(e) => setRemMins(Number(e.target.value))}
-              className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm tabular-nums"
+              className="w-full min-w-0 px-2.5 py-1.5 min-h-10 lg:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm tabular-nums"
             />
           </label>
         </div>
