@@ -179,11 +179,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       mode: pomodoroRuntime.mode,
       remainingSeconds: pomodoroRemainingSeconds,
       label: pomodoroRuntime.label,
-      defaultTitle: 'DigitalDesk — Your Browser Office Desk',
+      defaultTitle: 'Digital Workspace — Your Browser Office Desk',
     });
 
     return () => {
-      document.title = 'DigitalDesk — Your Browser Office Desk';
+      document.title = 'Digital Workspace — Your Browser Office Desk';
     };
   }, [
     pomodoroRemainingSeconds,
@@ -341,7 +341,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </span>
               <span className="min-w-0">
                 <span className="block font-display font-bold text-sm text-slate-900 dark:text-slate-100 leading-tight truncate">
-                  DigitalDesk
+                  Digital Workspace
                 </span>
                 <span className="block text-[11px] text-slate-500 dark:text-slate-400 truncate">
                   Office Workspace
@@ -352,7 +352,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => handleSelectNav('dashboard')}
-              aria-label="DigitalDesk Home"
+              aria-label="Digital Workspace Home"
               className="mx-auto w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-display font-bold text-sm"
             >
               D
@@ -418,7 +418,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     D
                   </span>
                   <span className="font-display font-bold text-sm text-slate-900 dark:text-slate-100">
-                    DigitalDesk
+                    Digital Workspace
                   </span>
                 </div>
                 <button
@@ -631,8 +631,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               href="https://tools.linklinkgo.com/p/digitaldesk-user-guide-learn-how-to-use.html"
               target="_blank"
               rel="noopener noreferrer"
-              title="DigitalDesk User Guide"
-              aria-label="DigitalDesk User Guide"
+              title="Digital Workspace User Guide"
+              aria-label="Digital Workspace User Guide"
               className="hidden lg:inline-flex p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
             >
               <HelpCircle className="w-4 h-4" />
@@ -735,7 +735,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     className="w-full flex items-center gap-2.5 px-4 py-3 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
                   >
                     <HelpCircle className="w-4 h-4 text-slate-500" />
-                    DigitalDesk User Guide
+                    Digital Workspace User Guide
                   </a>
                 </div>
               ) : null}
@@ -759,7 +759,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     Alarm Ringing · {ringingAlarm.time}
                   </p>
                   <p className="text-xs text-rose-100 truncate">
-                    {ringingAlarm.taskName || 'Scheduled DigitalDesk Alarm'}
+                    {ringingAlarm.taskName || 'Scheduled Digital Workspace Alarm'}
                   </p>
                 </div>
               </div>

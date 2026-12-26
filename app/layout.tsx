@@ -24,18 +24,18 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'DigitalDesk — Your Browser Office Desk',
+  title: 'Digital Workspace — Your Browser Office Desk',
   description:
     'A local-first browser office desk combining daily focus planning, notes, tasks, habits, learning paths, calendar, alarms, and local folder backup.',
   openGraph: {
-    title: 'DigitalDesk — Your Browser Office Desk',
+    title: 'Digital Workspace — Your Browser Office Desk',
     description:
       'A local-first browser office desk combining daily focus planning, notes, tasks, habits, learning paths, calendar, alarms, and local folder backup.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'DigitalDesk — Your Browser Office Desk',
+    title: 'Digital Workspace — Your Browser Office Desk',
     description:
       'A local-first browser office desk combining daily focus planning, notes, tasks, habits, learning paths, calendar, alarms, and local folder backup.',
   },

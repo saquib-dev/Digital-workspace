@@ -32,7 +32,7 @@ function WorkspaceContent() {
           <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-display font-bold text-lg">
             D
           </div>
-          <p className="text-sm font-medium">Loading DigitalDesk workspace...</p>
+          <p className="text-sm font-medium">Loading Digital Workspace...</p>
         </div>
       </div>
     );
