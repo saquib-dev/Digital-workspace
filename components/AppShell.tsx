@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlarmClock,
   Bell,
@@ -9,6 +9,7 @@ import {
   CheckSquare,
   ChevronRight,
   Command,
+  EllipsisVertical,
   FileText,
   GraduationCap,
   HeartPulse,
@@ -156,6 +157,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [paletteQuery, setPaletteQuery] = useState('');
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
+  const mobileMoreRef = useRef<HTMLDivElement | null>(null),
+    mobileMoreButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const pomodoroRuntime = state.pomodoroRuntime;
   const isPomodoroActive =
@@ -187,6 +191,29 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     pomodoroRuntime.mode,
     pomodoroRuntime.status,
   ]);
+
+  useEffect(() => {
+    if (!mobileMoreOpen) return;
+    mobileMoreRef.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
+    const onPointerDown = (e: MouseEvent) => {
+      if (!mobileMoreRef.current?.contains(e.target as Node)) {
+        setMobileMoreOpen(false);
+        mobileMoreButtonRef.current?.focus();
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMoreOpen(false);
+        mobileMoreButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileMoreOpen]);
 
   const handleJumpToPomodoro = () => {
     if (activePanel !== 'planner' && activePanel !== 'dashboard') {
@@ -429,7 +456,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <div className="flex items-center gap-2 shrink-0">
             {/* Search Input */}
-            <div className="relative hidden md:flex items-center">
+            <div className="relative hidden lg:flex items-center">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 pointer-events-none" />
               <input
                 type="search"
@@ -459,10 +486,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => setIsCommandPaletteOpen(true)}
               aria-label="Open command palette"
-              className="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
             >
               <Command className="w-4 h-4" />
             </button>
+
+            {isPomodoroActive ? (
+              <button
+                type="button"
+                onClick={handleJumpToPomodoro}
+                title={`Pomodoro ${pomodoroClock} — jump to Focus Planner`}
+                aria-label={`Pomodoro ${pomodoroClock} remaining, ${isPomodoroRunning ? 'running' : 'paused'}. Jump to Focus Planner`}
+                className="lg:hidden inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-200 whitespace-nowrap shrink-0"
+              >
+                <Timer className="w-3.5 h-3.5 shrink-0" />
+                <span className="font-mono font-semibold tabular-nums">{pomodoroClock}</span>
+              </button>
+            ) : null}
 
             {isPomodoroActive ? (
               <div
@@ -481,7 +521,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 aria-label={`Pomodoro ${isPomodoroFocus ? 'focus session' : 'break'}: ${pomodoroClock} remaining, ${
                   isPomodoroRunning ? 'running' : 'paused'
                 }. Click to jump to Focus Planner`}
-                className={`group cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
+                className={`group cursor-pointer hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
                   isPomodoroRunning
                     ? isPomodoroFocus
                       ? 'border-blue-300 dark:border-blue-700 bg-blue-50/90 dark:bg-blue-950/60 text-blue-800 dark:text-blue-200'
@@ -545,7 +585,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 onClick={toggleAmbientPlay}
                 title="Pause ambient focus soundscapes"
                 aria-label="Pause ambient audio"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 whitespace-nowrap shrink-0"
+                className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 whitespace-nowrap shrink-0"
               >
                 <Volume2 className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Pause Audio</span>
@@ -582,7 +622,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               onClick={() => setIsShortcutsOverlayOpen(true)}
               title="Keyboard shortcuts (?)"
               aria-label="Keyboard shortcuts"
-              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
+              className="hidden lg:inline-flex p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
             >
               <Keyboard className="w-4 h-4" />
             </button>
@@ -593,7 +633,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               rel="noopener noreferrer"
               title="DigitalDesk User Guide"
               aria-label="DigitalDesk User Guide"
-              className="hidden sm:inline-flex p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
+              className="hidden lg:inline-flex p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
             >
               <HelpCircle className="w-4 h-4" />
             </a>
@@ -602,10 +642,104 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={toggleDarkMode}
               aria-label={state.darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
+              className="hidden lg:inline-flex p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
             >
               {state.darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
+
+            <div ref={mobileMoreRef} className="relative lg:hidden">
+              <button
+                ref={mobileMoreButtonRef}
+                type="button"
+                onClick={() => setMobileMoreOpen((open) => !open)}
+                aria-label="More actions"
+                aria-haspopup="menu"
+                aria-expanded={mobileMoreOpen}
+                className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
+              >
+                <EllipsisVertical className="w-5 h-5" />
+              </button>
+              {mobileMoreOpen ? (
+                <div
+                  role="menu"
+                  aria-label="More actions"
+                  className="absolute right-0 top-full mt-1.5 w-56 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl py-1.5 z-40"
+                >
+                  {isPomodoroActive ? (
+                    <>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => (setMobileMoreOpen(false), handleJumpToPomodoro())}
+                        className="w-full flex items-center gap-2.5 px-4 py-2.5 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                      >
+                        <Timer className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                        Focus Planner · {pomodoroClock}
+                      </button>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() =>
+                          (setMobileMoreOpen(false), isPomodoroRunning ? pausePomodoro() : startPomodoro())
+                        }
+                        className="w-full flex items-center gap-2.5 px-4 py-2.5 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                      >
+                        {isPomodoroRunning ? (
+                          <Pause className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                        ) : (
+                          <Play className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                        )}
+                        {isPomodoroRunning ? 'Pause Pomodoro' : 'Resume Pomodoro'}
+                      </button>
+                    </>
+                  ) : null}
+                  {ambientPlaying ? (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => (setMobileMoreOpen(false), toggleAmbientPlay())}
+                      className="w-full flex items-center gap-2.5 px-4 py-2.5 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    >
+                      <Volume2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                      Pause Audio
+                    </button>
+                  ) : null}
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => (setMobileMoreOpen(false), toggleDarkMode())}
+                    className="w-full flex items-center gap-2.5 px-4 py-2.5 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  >
+                    {state.darkMode ? (
+                      <Sun className="w-4 h-4 text-amber-500" />
+                    ) : (
+                      <Moon className="w-4 h-4 text-slate-500" />
+                    )}
+                    {state.darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => (setMobileMoreOpen(false), setIsShortcutsOverlayOpen(true))}
+                    className="w-full flex items-center gap-2.5 px-4 py-2.5 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  >
+                    <Keyboard className="w-4 h-4 text-slate-500" />
+                    Keyboard shortcuts
+                  </button>
+                  <a
+                    role="menuitem"
+                    href="https://tools.linklinkgo.com/p/digitaldesk-user-guide-learn-how-to-use.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMobileMoreOpen(false)}
+                    className="w-full flex items-center gap-2.5 px-4 py-2.5 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  >
+                    <HelpCircle className="w-4 h-4 text-slate-500" />
+                    DigitalDesk User Guide
+                  </a>
+                </div>
+              ) : null}
+            </div>
           </div>
         </header>
 
