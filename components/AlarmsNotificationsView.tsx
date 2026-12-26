@@ -277,7 +277,7 @@ export function NotificationsView() {
       `Active Alarms: ${state.alarms.filter((a) => a.active).length}`,
     ];
     if (notificationEnv.permission === 'granted') {
-      logAndNotify('DigitalDesk Diagnostic', 'Desktop notifications and alerts are working.');
+      logAndNotify('Digital Workspace Diagnostic', 'Desktop notifications and alerts are working.');
     }
     showInfoDialog('Notification System Diagnostic', lines.join('\n'));
   };

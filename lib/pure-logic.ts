@@ -1623,7 +1623,7 @@ export function formatPomodoroTabTitle(input: {
   label?: string | null;
   defaultTitle?: string;
 }): string {
-  const fallback = input.defaultTitle || 'DigitalDesk — Your Browser Office Desk';
+  const fallback = input.defaultTitle || 'Digital Workspace — Your Browser Office Desk';
   if (input.status !== 'running' && input.status !== 'paused') {
     return fallback;
   }
@@ -1639,7 +1639,7 @@ export function formatPomodoroTabTitle(input: {
   const labelSuffix = cleanLabel
     ? ` (${cleanLabel.length > 20 ? cleanLabel.slice(0, 18) + '…' : cleanLabel})`
     : '';
-  return `${pausePrefix}[${clock}] ${modeLabel}${labelSuffix} — DigitalDesk`;
+  return `${pausePrefix}[${clock}] ${modeLabel}${labelSuffix} — Digital Workspace`;
 }
 
 export function getNextPomodoroMode(

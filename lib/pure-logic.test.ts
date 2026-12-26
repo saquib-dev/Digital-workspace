@@ -666,7 +666,7 @@ test('formatPomodoroTabTitle handles idle, running, paused, break, and task labe
       mode: 'focus',
       remainingSeconds: 1500,
     }),
-    'DigitalDesk — Your Browser Office Desk'
+    'Digital Workspace — Your Browser Office Desk'
   );
 
   assert.equal(
@@ -675,7 +675,7 @@ test('formatPomodoroTabTitle handles idle, running, paused, break, and task labe
       mode: 'focus',
       remainingSeconds: 1500,
     }),
-    '[25:00] Focus — DigitalDesk'
+    '[25:00] Focus — Digital Workspace'
   );
 
   assert.equal(
@@ -684,7 +684,7 @@ test('formatPomodoroTabTitle handles idle, running, paused, break, and task labe
       mode: 'focus',
       remainingSeconds: 1245,
     }),
-    '⏸ [20:45] Focus — DigitalDesk'
+    '⏸ [20:45] Focus — Digital Workspace'
   );
 
   assert.equal(
@@ -694,7 +694,7 @@ test('formatPomodoroTabTitle handles idle, running, paused, break, and task labe
       remainingSeconds: 300,
       label: 'Sprint Review Deck',
     }),
-    '[05:00] Short Break (Sprint Review Deck) — DigitalDesk'
+    '[05:00] Short Break (Sprint Review Deck) — Digital Workspace'
   );
 
   assert.equal(
@@ -704,7 +704,7 @@ test('formatPomodoroTabTitle handles idle, running, paused, break, and task labe
       remainingSeconds: 900,
       label: 'Very Long Task Name That Should Be Truncated Nicely',
     }),
-    '[15:00] Long Break (Very Long Task Nam…) — DigitalDesk'
+    '[15:00] Long Break (Very Long Task Nam…) — Digital Workspace'
   );
 });
 

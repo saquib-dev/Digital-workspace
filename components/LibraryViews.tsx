@@ -429,7 +429,7 @@ export function RecycleBinView() {
 
 const WELLNESS_LINKS = [
   {
-    title: 'DigitalDesk Official User Guide',
+    title: 'Digital Workspace Official User Guide',
     description: 'Walkthrough of planner workflows, local data protection, habits, and focus tracking.',
     url: 'https://tools.linklinkgo.com/p/digitaldesk-user-guide-learn-how-to-use.html',
   },

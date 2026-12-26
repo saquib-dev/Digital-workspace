@@ -88,7 +88,7 @@ export function SearchView() {
 
       {!searchQuery.trim() ? (
         <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center text-sm text-slate-500">
-          Enter a keyword above to search across your entire DigitalDesk workspace.
+          Enter a keyword above to search across your entire Digital Workspace.
         </div>
       ) : groups.length === 0 ? (
         <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center text-sm text-slate-500">
@@ -287,7 +287,7 @@ export function DataProtectionModal() {
                   {folderSyncAvailability === 'available'
                     ? 'Optionally mirror JSON files to a local folder on disk.'
                     : folderSyncAvailability === 'iframe-blocked'
-                    ? 'Folder picking is blocked inside embedded preview frames. Open DigitalDesk in its own tab to sync a folder, or use JSON Export & Restore below.'
+                    ? 'Folder picking is blocked inside embedded preview frames. Open Digital Workspace in its own tab to sync a folder, or use JSON Export & Restore below.'
                     : 'Folder picker not available in this browser; IndexedDB & JSON export are fully active.'}
                 </p>
                 {folderSyncAvailability === 'available' ? (

@@ -2092,7 +2092,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
             startAlarmLoop(alarm.soundType, () => setRingingAlarm(null));
           }
           sendBrowserNotification(
-            alarm.taskName || 'DigitalDesk Alarm',
+            alarm.taskName || 'Digital Workspace Alarm',
             `Alarm scheduled for ${alarm.time}`,
             `alarm-${alarm.id}`
           );
