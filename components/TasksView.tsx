@@ -234,7 +234,7 @@ export function TasksView() {
           </button>
           <div className="min-w-0">
             <p
-              className={`text-sm font-medium ${
+              className={`text-sm font-medium break-words ${
                 task.completed
                   ? 'line-through text-slate-400 dark:text-slate-500'
                   : 'text-slate-900 dark:text-slate-100'
