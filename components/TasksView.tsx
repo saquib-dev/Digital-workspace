@@ -213,7 +213,7 @@ export function TasksView() {
       <div
         key={task.id}
         data-record-id={task.id}
-        className={`p-3.5 flex items-start justify-between gap-3 transition-colors ${
+        className={`p-3.5 flex flex-col lg:flex-row lg:items-start justify-between gap-2 lg:gap-3 transition-colors ${
           isHighlighted
             ? 'bg-blue-50/70 dark:bg-blue-950/30 ring-1 ring-inset ring-blue-300 dark:ring-blue-700'
             : ''
@@ -224,7 +224,7 @@ export function TasksView() {
             type="button"
             onClick={() => toggleTask(task.id)}
             aria-label={task.completed ? 'Mark task active' : 'Mark task completed'}
-            className="mt-0.5 text-slate-400 hover:text-emerald-600 shrink-0"
+            className="p-3 lg:p-0 lg:mt-0.5 text-slate-400 hover:text-emerald-600 shrink-0"
           >
             {task.completed ? (
               <CheckCircle2 className="w-5 h-5 text-emerald-600" />
@@ -269,16 +269,16 @@ export function TasksView() {
           </div>
         </div>
 
-        <div className="flex items-center gap-1 shrink-0">
+        <div className="flex flex-wrap items-center gap-1 shrink-0">
           <button
             type="button"
             onClick={() => toggleTaskPriority(task.id)}
             aria-label="Toggle priority"
-            className={`p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 ${
+            className={`p-3 lg:p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 ${
               task.priority ? 'text-amber-500' : 'text-slate-400'
             }`}
           >
-            <Star className="w-4 h-4" fill={task.priority ? 'currentColor' : 'none'} />
+            <Star className="w-5 h-5 lg:w-4 lg:h-4" fill={task.priority ? 'currentColor' : 'none'} />
           </button>
 
           {!task.completed ? (
@@ -288,18 +288,18 @@ export function TasksView() {
                 onClick={() => startPomodoroForTask(task.id)}
                 title="Start Pomodoro focus on this task"
                 aria-label="Focus with Pomodoro"
-                className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="p-3 lg:p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
-                <Timer className="w-4 h-4" />
+                <Timer className="w-5 h-5 lg:w-4 lg:h-4" />
               </button>
               <button
                 type="button"
                 onClick={() => createAlarmForTask(task.id)}
                 title="Set alarm for this task"
                 aria-label="Set alarm for task"
-                className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="p-3 lg:p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
-                <AlarmClock className="w-4 h-4" />
+                <AlarmClock className="w-5 h-5 lg:w-4 lg:h-4" />
               </button>
             </>
           ) : null}
@@ -309,9 +309,9 @@ export function TasksView() {
             onClick={() => startEditing(task)}
             title="Edit task"
             aria-label="Edit task"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="p-3 lg:p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
-            <Edit3 className="w-4 h-4" />
+            <Edit3 className="w-5 h-5 lg:w-4 lg:h-4" />
           </button>
 
           {hasActiveReminder ? (
@@ -320,9 +320,9 @@ export function TasksView() {
               onClick={() => cancelTaskReminders(task.id)}
               title="Stop repeating reminder"
               aria-label="Stop repeating reminder"
-              className="p-1.5 rounded-lg text-amber-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="p-3 lg:p-1.5 rounded-lg text-amber-500 hover:bg-slate-100 dark:hover:bg-slate-800"
             >
-              <BellOff className="w-4 h-4" />
+              <BellOff className="w-5 h-5 lg:w-4 lg:h-4" />
             </button>
           ) : null}
 
@@ -330,9 +330,9 @@ export function TasksView() {
             type="button"
             onClick={() => deleteTask(task.id)}
             aria-label="Delete task"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="p-3 lg:p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
-            <Trash2 className="w-4 h-4" />
+            <Trash2 className="w-5 h-5 lg:w-4 lg:h-4" />
           </button>
         </div>
       </div>

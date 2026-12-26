@@ -410,7 +410,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               animate={{ x: 0 }}
               exit={{ x: -280 }}
               transition={{ duration: 0.18 }}
-              className="relative z-10 w-68 max-w-[85vw] h-full flex flex-col bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl"
+              className="relative z-10 w-68 max-w-[85vw] h-full flex flex-col bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl [&_nav_button]:py-3.5"
             >
               <div className="h-14 px-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center gap-2.5">
@@ -425,9 +425,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   type="button"
                   onClick={() => setMobileNavOpen(false)}
                   aria-label="Close navigation"
-                  className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="p-3 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-5 h-5" />
                 </button>
               </div>
               {renderNavList(false)}
@@ -445,7 +445,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => setMobileNavOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
+              className="lg:hidden p-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -454,7 +454,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </h1>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             {/* Search Input */}
             <div className="relative hidden lg:flex items-center">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 pointer-events-none" />
@@ -486,9 +486,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => setIsCommandPaletteOpen(true)}
               aria-label="Open command palette"
-              className="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="lg:hidden p-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
             >
-              <Command className="w-4 h-4" />
+              <Command className="w-5 h-5 lg:w-4 lg:h-4" />
             </button>
 
             {isPomodoroActive ? (
@@ -497,7 +497,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 onClick={handleJumpToPomodoro}
                 title={`Pomodoro ${pomodoroClock} — jump to Focus Planner`}
                 aria-label={`Pomodoro ${pomodoroClock} remaining, ${isPomodoroRunning ? 'running' : 'paused'}. Jump to Focus Planner`}
-                className="lg:hidden inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-200 whitespace-nowrap shrink-0"
+                className="lg:hidden inline-flex items-center gap-1 px-2.5 py-2.5 rounded-lg text-xs font-medium border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-200 whitespace-nowrap shrink-0"
               >
                 <Timer className="w-3.5 h-3.5 shrink-0" />
                 <span className="font-mono font-semibold tabular-nums">{pomodoroClock}</span>
@@ -595,9 +595,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setIsDataProtectionOpen(true)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-2.5 py-2.5 lg:py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 whitespace-nowrap shrink-0"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <ShieldCheck className="w-5 h-5 lg:w-3.5 lg:h-3.5 text-emerald-600 dark:text-emerald-400" />
               <span className="hidden sm:inline">
                 {folderName && folderPermissionGranted ? folderName : 'Data & Backups'}
               </span>
@@ -607,9 +607,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => handleSelectNav('notifications')}
               aria-label="Notifications"
-              className="relative p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
+              className="relative p-2.5 lg:p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
             >
-              <Bell className="w-4 h-4" />
+              <Bell className="w-5 h-5 lg:w-4 lg:h-4" />
               {urgentCount > 0 ? (
                 <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-rose-600 text-white text-[10px] font-semibold flex items-center justify-center tabular-nums">
                   {urgentCount}
@@ -655,7 +655,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 aria-label="More actions"
                 aria-haspopup="menu"
                 aria-expanded={mobileMoreOpen}
-                className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
+                className="p-2.5 lg:p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
               >
                 <EllipsisVertical className="w-5 h-5" />
               </button>
@@ -671,7 +671,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         type="button"
                         role="menuitem"
                         onClick={() => (setMobileMoreOpen(false), handleJumpToPomodoro())}
-                        className="w-full flex items-center gap-2.5 px-4 py-2.5 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                        className="w-full flex items-center gap-2.5 px-4 py-3 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
                       >
                         <Timer className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                         Focus Planner · {pomodoroClock}
@@ -682,7 +682,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         onClick={() =>
                           (setMobileMoreOpen(false), isPomodoroRunning ? pausePomodoro() : startPomodoro())
                         }
-                        className="w-full flex items-center gap-2.5 px-4 py-2.5 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                        className="w-full flex items-center gap-2.5 px-4 py-3 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
                       >
                         {isPomodoroRunning ? (
                           <Pause className="w-4 h-4 text-blue-600 dark:text-blue-400" />
@@ -698,7 +698,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       type="button"
                       role="menuitem"
                       onClick={() => (setMobileMoreOpen(false), toggleAmbientPlay())}
-                      className="w-full flex items-center gap-2.5 px-4 py-2.5 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                      className="w-full flex items-center gap-2.5 px-4 py-3 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
                     >
                       <Volume2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                       Pause Audio
@@ -708,7 +708,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     type="button"
                     role="menuitem"
                     onClick={() => (setMobileMoreOpen(false), toggleDarkMode())}
-                    className="w-full flex items-center gap-2.5 px-4 py-2.5 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    className="w-full flex items-center gap-2.5 px-4 py-3 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
                   >
                     {state.darkMode ? (
                       <Sun className="w-4 h-4 text-amber-500" />
@@ -721,7 +721,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     type="button"
                     role="menuitem"
                     onClick={() => (setMobileMoreOpen(false), setIsShortcutsOverlayOpen(true))}
-                    className="w-full flex items-center gap-2.5 px-4 py-2.5 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    className="w-full flex items-center gap-2.5 px-4 py-3 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
                   >
                     <Keyboard className="w-4 h-4 text-slate-500" />
                     Keyboard shortcuts
@@ -732,7 +732,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setMobileMoreOpen(false)}
-                    className="w-full flex items-center gap-2.5 px-4 py-2.5 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    className="w-full flex items-center gap-2.5 px-4 py-3 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
                   >
                     <HelpCircle className="w-4 h-4 text-slate-500" />
                     DigitalDesk User Guide
