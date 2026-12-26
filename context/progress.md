@@ -13,6 +13,10 @@ Updated in Step 8b after each green work commit (see R7 and `workflow.md` sectio
 - [x] **Task 1.2 (Tier 3 per `workflow.md` section 5):** Propose/install developer-approved Layer 1 CI workflow (`npm ci`, lint, tsc, build) and document branch protection; no silent CI/agent-config edits (TARGET: `.github/workflows/ci.yml` after explicit approval). `[verified: npm ci && npm run lint && npx tsc --noEmit && npm test && npm run build -> exit 0 @ b799b87]`
 - [x] **Task 1.3 (Tier 3 per `workflow.md` section 5):** Resolve leftover deps (`@google/genai`, `firebase-tools`) after developer decision: remove if unused or document/implement intended scope (TARGET: `package.json`, lockfile via approved package-manager command). `[verified: npm ci && npm run lint && npx tsc --noEmit && npm test && npm run build -> exit 0 @ bd8fec1]`
 - [ ] **Task 1.4 (Tier 1):** Refresh `README.md` with real run/validate/storage notes (TARGET: `README.md`).
+- [x] **Task 1.5 (Tier 1):** Mobile header + More actions overflow menu below 1024px (TARGET: `components/AppShell.tsx`). EARS: at 360/768px Menu/title/Data & Backups visible with no h-scroll/overlap; moved controls reachable by touch/keyboard via overflow; desktop unchanged. `[verified: npm run lint && npx tsc --noEmit && npm test && npm run build -> exit 0 @ 5b1e4e3; browser 360/768/1024/1280px check passed]`
+- [ ] **Task 1.6 (Tier 1):** Touch targets for header/menu/task-row actions below 1024px (no refactor/extraction) (TARGET: `components/AppShell.tsx`, `components/TasksView.tsx`). EARS: primary controls ~44x44px (min 40px, no overlap) at 360/768px; row actions wrap without page h-scroll; desktop unchanged.
+- [ ] **Task 1.7 (Tier 1):** Task form + inline-edit mobile sizing below 1024px (TARGET: `components/TasksView.tsx`). EARS: Add Task inputs/selects/buttons and inline-edit controls >=40px tap height, no horizontal overflow at 360/768px; desktop unchanged.
+- [ ] **Task 1.8 (Tier 1):** Dashboard/Tasks layout wrap/overflow pass below 1024px (TARGET: `components/DashboardView.tsx`, `components/TasksView.tsx`). EARS: no horizontal page scroll at 360/768px; quick actions/filters/lists wrap cleanly; desktop unchanged.
 
 ## Recently Completed
 - v8.0 context installed (STANDARD, spa-game, GEMINI stub only); blueprint archived.
@@ -25,6 +29,9 @@ Updated in Step 8b after each green work commit (see R7 and `workflow.md` sectio
 - `eslint.ignoreDuringBuilds: true` in `next.config.ts` (review separately; config change is Tier 3/guarded).
 - `bun.lock` still lists the two removed deps (bun CLI unavailable; regenerate with `bun install` when bun is installed; CI uses `npm ci` and is unaffected).
 - Hosted branch protection (`validate` required status check) and local hooks not configured; `.aistudio/` and `tsconfig.tsbuildinfo` not gitignored (avoid `git add .`).
+- `AppShell.tsx` (~1000 lines) mixes nav/header/palette/dialogs/toasts; extract in a dedicated Tier 2 Two-Hats refactor after mobile pass.
+- Repeated panel header/filter-pill/empty-state/card patterns across views; consolidate into shared UI primitives in a dedicated Tier 2 refactor (not during mobile usability pass).
+- Header density below 1024px mitigated by minimal More actions overflow menu; revisit if more header actions are added.
 
 ## Approved Deviations
 - Task 1.0 used no work-commit SHA because workspace was not a git repository at install time.
@@ -36,7 +43,7 @@ Updated in Step 8b after each green work commit (see R7 and `workflow.md` sectio
 - `[ASSUMED]` No remote backend/auth/telemetry planned. Recommended: treat any such request as scope/Tier 3 decision.
 
 ## Resume State
-Branch `chore/test-runner`, work commit bd8fec1 + tracker commit (pending). Gate G2 approved ("go ahead", 2026-12-25); Tasks 1.1a, 1.1, 1.2, and 1.3 (Tier 3, Independent Review APPROVE) complete. Next queued task: Task 1.4 (refresh `README.md`, Tier 1) — requires separate approval; no README edits yet.
+Branch `fix/mobile-usability-pass` (from `chore/test-runner`). Gate G2 approved ("go ahead", 2026-12-25); Tasks 1.1a, 1.1, 1.2, 1.3, and 1.5 (mobile header) complete; Task 1.5 browser check passed at 360/768/1024/1280px. Next in approved mobile Feature Plan: Task 1.6 (touch targets). Task 1.4 (`README.md`) and stale-context fix 1.4b remain queued with separate approval.
 
 ## Protection & Auto-Pruning (`<= 8 KiB` STANDARD; `<= 4 KiB` MICRO)
 Keep strictly `<= 8 KiB` (~130 lines) in `STANDARD`/`ENTERPRISE` or `<= 4 KiB` (~65 lines) in `MICRO`. Above the cap, move older `Recently Completed` items into `context/archive/history.md`, keeping active sprint state, `Tech Debt`, and `[ASSUMED]` items intact. Never move or delete entries from `decisions.md`.
